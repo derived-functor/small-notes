@@ -122,15 +122,19 @@
   $ q_j =^? (alpha^i_j)_(d') compose q_i $
   Перепишем по определению:
   $ F_j (f) compose (pi_j)_d =^? (alpha^i_j)_d' compose F_i (f) compose (pi_i)_d $
-  Так как $alpha^i_j$ --- конус, имеем равенство $ (alpha^i_j)_(d') compose F_i (f) = F_j (f) compose (alpha^i_j)_d$. Так как $pi_i$ --- конус, имеем равенство $(alpha^i_j)_d compose (pi_i)_d = (pi_j)_d$. Тогда
+  Так как $alpha^i_j$ --- естественное преобразование, имеем равенство $ (alpha^i_j)_(d') compose F_i (f) = F_j (f) compose (alpha^i_j)_d$. Так как $pi_i$ --- конус, имеем равенство $(alpha^i_j)_d compose (pi_i)_d = (pi_j)_d$. Тогда
   $ (alpha^i_j)_d' compose F_i (f) compose (pi_i)_d = F_j (f) compose (pi_j)_d $
   Тогда $q_i$ --- конус.
 
   Так как $lim_(i in I) F_i (d')$ --- предел, существует единственное отображение $theta: lim_(i in I) F_i (d) -> lim_(i in I) F_i (d')$, которое положим за $L(f)$.
 
   Проверим функториальность.
-  1. $L(id_d) =^? id_(L(d))$. В силу единственности такого отображения, то все отображения $L(id_d): L(d) -> L(d)$ совпадают с $id_(L(d))$.
-  2. Пусть $f: d -> d', g: d' -> d''$, $L(g compose f) =^? L(g) compose L(f)$. Также в силу единственности отображений $L(d) -> L(d')$ и $L(d') -> L(d'')$, композиция $L(d) -> L(d'')$ также единственна и совпадает с $L(g compose f)$.
+  1. $L(id_d) =^? id_(L(d))$. Проверим, что $id_(L(d))$ удовлетворяет условию конуса:
+  $ (pi_i)_d compose id_(L(d)) = (pi_)_d = id_(F_i (d)) compose (pi_i)_(d) = F_i (id_d) compose (pi_i)_d $
+  Тогда, в силу единственности, $L(id_d) = id_(L(d))$.
+  2. Пусть $f: d -> d', g: d' -> d''$, $L(g compose f) =^? L(g) compose L(f)$. Проверим условие конуса для композиции:
+  $ (pi_i)_(d'') compose L(g) compose L(f) = F_i (g) compose (pi_i)_(d') compose L(f) = F_i (g) compose F_i (f) compose (pi_i)_d $
+  Тогда, в силу единственности, имеем $L(g  compose f) = L(g) compose L(f)$.
 
   == Пункт 2
 
@@ -170,7 +174,7 @@
   $ (pi_i)_(d') compose L(f) compose theta_d = (pi_i)_(d') compose theta_(d') compose L'(f) $
 
     - *Левая часть*. Знаем, что $(pi_i)_(d') compose L(f) = q_i = F_i (f) compose (pi_i)_d$. Также $(pi_i)_d compose theta_d = (p_i)_d$. Тогда
-    $ (pi_i)_(d') compose L(f) compose theta_d = F_i (f) compose (p_i)_(d') $
+    $ (pi_i)_(d') compose L(f) compose theta_d = F_i (f) compose (p_i)_(d) $
     - *Правая часть*. Знаем, что $(pi_i)_(d') compose theta_(d') = (p_i)_(d')$. Также $(p_i)_(d') compose L' (f) = F_i (f) compose (p_i)_(d)$.
 
     Тогда левая и правая части совпадают, а значит $theta: L' ==> L$ --- естественное преобразование, а в силу единственности каждой отдельной $theta_d$ само преобразование также единственно.
